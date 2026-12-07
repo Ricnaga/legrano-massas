@@ -1,63 +1,133 @@
 <div align="center">
-<img src="./cover.png" />
-<img src="./mobile.png" />
+  <img src="./cover.png" alt="Legrano no desktop" />
+  <img src="./mobile.png" alt="Legrano no mobile" />
 </div>
 
-<div align="right">
-
-#### - Projeto finalizado 🟢
-
-</div>
 <div align="center">
 
 # Legrano | Culinária artesanal
 
+Catálogo de massas artesanais com carrinho local e pedido via WhatsApp.
+
 </div>
 
-<img src="https://img.shields.io/github/license/Ricnaga/legrano-massas?&style=for-the-badge"/>
+## Sobre
 
-### <div align="center"> Aplicação em Reactjs/Typescript, abordando conceitos sobre: </div>
+SPA estática com duas páginas:
 
-- [TypeScript](https://www.typescriptlang.org/) - Tipagens
-- [Reactjs](https://pt-br.reactjs.org/) - useState e useReducer
-- [Localstorage](https://developer.mozilla.org/pt-BR/docs/Web/API/Window/localStorage) - Armazenamento de dados do carrinho
-- [React Router DOM](https://reactrouter.com/docs/en/v6/getting-started/overview) - Roteamento de páginas
-- [Mui](https://mui.com/) Componentes personalizados
-- [ESLint](https://eslint.org/) - linter para código
-- [Prettier](https://prettier.io/) - formatador de código
-- [Husky](https://typicode.github.io/husky/#/) - Capturar determinado momento de um commit
-- [Lint-staged](https://github.com/okonet/lint-staged) - Executar ações em determinado momento de um commit
-- [Github Actions](https://github.com/features/actions) - Executar verificações durante a atualização de uma nova dependêcnia via github
-- [Testing library](https://testing-library.com/) - testes unitários de hooks e components
-- [Craco](https://craco.js.org/) - Sobreescrita da configuração default do [create-react-app](https://create-react-app.dev/)
+| Rota    | Conteúdo                                                      |
+| ------- | ------------------------------------------------------------- |
+| `/`     | Logo, apresentação e contatos (Instagram, Facebook, WhatsApp) |
+| `/menu` | Cardápio por categoria + carrinho e resumo do pedido          |
 
-## <div align="center">Requisitos</div>
+Não há backend, autenticação ou pagamento. O checkout monta uma mensagem com itens,
+quantidades e total e abre o WhatsApp (`wa.me`).
 
-Para executar a aplicação é necessário instalar algumas ferramentas tais como um editor de códigos para realizar compilação dos mesmos. Nesse projeto foi utilizado o [Visual Studio Code](https://code.visualstudio.com/), [NodeJS](https://nodejs.org/en/) para compilação do código, [git](https://git-scm.com/downloads) para baixar o repositório e baixar todas as dependências necessárias.
+Demonstração: [legranomassas.netlify.app](https://legranomassas.netlify.app/)
+
+## Stack
+
+| Camada           | Tecnologia                                | Versão |
+| ---------------- | ----------------------------------------- | ------ |
+| Build            | Vite + `@vitejs/plugin-react`             | 8.x    |
+| UI               | React + React DOM                         | 19.x   |
+| Linguagem        | TypeScript (nativo)                       | 7.0.x  |
+| Rotas            | React Router (library mode)               | 7.x    |
+| Estilo           | Tailwind CSS + `@tailwindcss/vite`        | 4.x    |
+| Comportamento UI | Base UI (`@base-ui/react`)                | 1.9.x  |
+| Ícones           | `lucide-react`                            | 1.x    |
+| Estado           | `useReducer` + Context + `localStorage`   | —      |
+| Testes           | Vitest + `@testing-library/react` + jsdom | 5.x    |
+| Lint/format      | Biome                                     | 2.x    |
+| Git hooks        | lefthook                                  | 2.x    |
+| Pacotes          | pnpm                                      | 11.x   |
+| Runtime          | Node                                      | 24.x   |
+| Deploy           | Netlify (SPA, `dist/`)                    | —      |
+
+## Requisitos
+
+- **Node.js 24**
+- **pnpm 11** (`corepack enable`)
+
+## Como rodar
 
 ```bash
-# Clone este repositório(caso ja tenha feito isso no passo anterior, pule para o próximo comando)
-$ git clone <https://github.com/Ricnaga/legrano-massas>
-
-# Acesse a pasta do projeto no terminal
-$ cd legrano-massas
-
-# Instale as dependências
-$ yarn (ou npm install)
-
-# Inicie a aplicação
-$ yarn dev (ou npm run dev)
-
-# A aplicação abrirá automaticamente um navegador com o endereço <http://localhost:3000>
-
-# Para executar os testes digite
-$ yarn test (ou npm run test)
+corepack enable
+pnpm install
+cp .env.example .env
+pnpm dev
 ```
 
-#
+A aplicação fica disponível em <http://localhost:5173>.
 
-## <div align="center">Demonstração</div>
+## Scripts
 
-### <div align="center"> [https://legranomassas.netlify.app](https://legranomassas.netlify.app/)</div>
+| Comando           | Descrição                                    |
+| ----------------- | -------------------------------------------- |
+| `pnpm dev`        | Servidor de desenvolvimento (Vite)           |
+| `pnpm build`      | Typecheck + build de produção em `dist/`     |
+| `pnpm preview`    | Preview do build de produção                 |
+| `pnpm typecheck`  | `tsc --noEmit`                               |
+| `pnpm lint`       | Biome check (lint + format + imports)        |
+| `pnpm lint:fix`   | Biome check com correções automáticas        |
+| `pnpm format`     | Biome format                                 |
+| `pnpm test`       | Vitest em watch                              |
+| `pnpm test:run`   | Vitest uma vez                               |
+| `pnpm coverage`   | Vitest com coverage (provider v8)            |
+| `pnpm prepare`    | Instala os hooks do lefthook                 |
 
-### Esse site também foi feito em nextJS, confira aqui [Legrano - nextjs](https://github.com/Ricnaga/legrano-massas/tree/feature/nextjs)
+## Estrutura
+
+```text
+src/
+├── application/
+│   ├── menu/          # MenuProvider, reducer, categorias e storage
+│   ├── routes/        # React Router e lazy da página de menu
+│   └── test/          # setup e helpers de teste
+├── pages/             # Home e Menu (componentes locais)
+├── shared/            # Topbar, ícones e utils
+├── assets/
+├── App.tsx
+├── main.tsx
+└── index.css          # Tailwind (@import + @theme)
+```
+
+## Como funciona
+
+- O cardápio vem de `src/application/menu/menuReducer/categories/`.
+- `MenuProvider` mantém o estado com `useReducer`; o reducer é puro.
+- A persistência do carrinho fica no provider (`useEffect`) e usa a chave
+  `VITE_STORAGE_KEY`. Um storage corrompido é ignorado e o estado volta às
+  categorias padrão.
+- A `Topbar` abre o carrinho em um `Drawer` do Base UI e monta o texto do
+  pedido para o WhatsApp.
+- Navegação interna usa `Link`/`NavLink` do React Router, sem recarregar a página.
+
+## Qualidade
+
+- Biome roda no pre-commit via lefthook; `typecheck` e testes rodam no pre-push.
+- O CI (`.github/workflows/pull-request.yml`) executa lint, typecheck, testes e
+  build em cada PR e push na `main`.
+- Testes ficam ao lado do alvo (`*.test.ts`, `*.test.tsx`) e usam Testing Library.
+
+## Deploy
+
+Hospedado na **Netlify**:
+
+- Build: `pnpm build`
+- Publish: `dist/`
+- Redirect SPA: `/* → /index.html` (status 200)
+- Node: 24 (definido em `netlify.toml`)
+
+## Variáveis de ambiente
+
+| Variável           | Descrição                              |
+| ------------------ | -------------------------------------- |
+| `VITE_STORAGE_KEY` | Chave do carrinho no `localStorage`    |
+
+Use `.env.example` como base. Apenas variáveis com prefixo `VITE_` vão para o
+bundle — nunca coloque segredos nelas.
+
+## Histórico
+
+A versão anterior em Next.js permanece na branch `feature/nextjs`.

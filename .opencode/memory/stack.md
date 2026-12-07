@@ -1,4 +1,4 @@
-# Stack — estado alvo
+# Stack — estado atual
 
 Versões de referência (npm, dez/2026). Atualizar este arquivo quando uma dependência principal mudar.
 
@@ -28,7 +28,7 @@ Versões de referência (npm, dez/2026). Atualizar este arquivo quando uma depen
 ```json
 {
   "dev": "vite",
-  "build": "tsc -b && vite build",
+  "build": "tsc --noEmit && vite build",
   "preview": "vite preview",
   "test": "vitest",
   "test:run": "vitest run",
@@ -42,7 +42,7 @@ Versões de referência (npm, dez/2026). Atualizar este arquivo quando uma depen
 
 ## TypeScript
 
-- TS 7 é o compilador nativo (Go). `tsc`/`tsc -b` e typecheck funcionam; a **API JS do compilador** ainda não está pronta.
+- TS 7 é o compilador nativo (Go). O projeto usa `tsc --noEmit`; a **API JS do compilador** ainda não está pronta.
 - Não usar ferramentas que dependem da API JS do TS (typescript-eslint type-aware, `ts-jest`). O stack usa Biome + esbuild.
 - `tsconfig` com `isolatedModules`, `moduleResolution: "bundler"`, `types: ["vite/client"]`, `noEmit`.
 - Aliases: `@shared/*`, `@application/*`, `@assets/*`.
@@ -56,13 +56,5 @@ Versões de referência (npm, dez/2026). Atualizar este arquivo quando uma depen
 ## OpenCode
 
 - `.opencode/opencode.json` carrega `memory/*.md` e `guardrails/universal.md` via `instructions`.
-- `formatter` está **desligado** (evita o Prettier embutido brigar com o Biome).
-- Na Fase 2, trocar para o Biome:
-  ```json
-  "formatter": {
-    "biome": {
-      "command": ["pnpm", "exec", "biome", "format", "--write", "$FILE"],
-      "extensions": [".ts", ".tsx", ".js", ".jsx", ".json", ".css"]
-    }
-  }
-  ```
+- `formatter` está **desligado**; a formatação é feita pelo Biome via `pnpm lint:fix`
+  e pelo hook de pre-commit do lefthook.
