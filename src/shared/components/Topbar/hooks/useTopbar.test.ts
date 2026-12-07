@@ -1,11 +1,11 @@
-import { ResultHook } from '@shared/utils/types';
+import type { MenuReducerData } from '@application/menu/menuReducer';
 import { act, renderHook } from '@application/test/testing-library';
-import { MenuReducerData } from '@application/menu/menuReducer';
+import type { ResultHook } from '@shared/utils/types';
 import { useTopbar } from './useTopbar';
 
 let resultHook: ResultHook<typeof useTopbar>;
 
-jest.mock('@application/menu/hooks/useMenuContext', () => ({
+vi.mock('@application/menu/hooks/useMenuContext', () => ({
   __esModule: true,
   useMenuContext: () => ({
     data: {
@@ -26,7 +26,7 @@ jest.mock('@application/menu/hooks/useMenuContext', () => ({
         },
       ] as Array<MenuReducerData>,
     },
-    functions: { dispatchMenu: jest.fn() },
+    functions: { dispatchMenu: vi.fn() },
   }),
 }));
 
@@ -45,34 +45,21 @@ describe('useTopbar Hook', () => {
   });
 
   it('should test addAmountToCartItem function', () => {
-    const spy = jest.spyOn(resultHook.current.functions, 'addAmountToCartItem');
-    act(() =>
-      resultHook.current.functions.addAmountToCartItem(
-        'categoryId1',
-        'itemId1',
-      ),
-    );
+    const spy = vi.spyOn(resultHook.current.functions, 'addAmountToCartItem');
+    act(() => resultHook.current.functions.addAmountToCartItem('categoryId1', 'itemId1'));
 
     expect(spy).toHaveBeenCalled();
   });
 
   it('should test removeAmountToCartItem function', () => {
-    const spy = jest.spyOn(
-      resultHook.current.functions,
-      'removeAmountToCartItem',
-    );
-    act(() =>
-      resultHook.current.functions.removeAmountToCartItem(
-        'categoryId1',
-        'itemId1',
-      ),
-    );
+    const spy = vi.spyOn(resultHook.current.functions, 'removeAmountToCartItem');
+    act(() => resultHook.current.functions.removeAmountToCartItem('categoryId1', 'itemId1'));
 
     expect(spy).toHaveBeenCalled();
   });
 
   it('should test clearItemsFromCart function', () => {
-    const spy = jest.spyOn(resultHook.current.functions, 'clearItemsFromCart');
+    const spy = vi.spyOn(resultHook.current.functions, 'clearItemsFromCart');
     act(() => resultHook.current.functions.clearItemsFromCart());
 
     expect(spy).toHaveBeenCalled();

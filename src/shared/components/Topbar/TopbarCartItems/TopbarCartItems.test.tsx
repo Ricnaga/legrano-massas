@@ -1,94 +1,80 @@
-import { waitFor } from '@testing-library/react';
-import {
-  renderWithTheme,
-  screen,
-  userEvent,
-} from '@application/test/testing-library';
-import { MenuReducerData } from '@application/menu/menuReducer';
+import type { MenuReducerData } from '@application/menu/menuReducer';
+import { renderWithProviders, screen, userEvent } from '@application/test/testing-library';
 import { TopbarCartItems } from './TopbarCartItems';
 
-let cartItems: Array<MenuReducerData> = [
+const cartItems: Array<MenuReducerData> = [
   {
-    category: 'mocked category',
-    id: String(1),
+    id: 'cat-1',
+    category: 'Nhoque',
     items: [
       {
-        amount: 1,
-        id: String(1),
-        name: 'items name',
+        id: 'item-1',
+        name: 'Tradicional',
         price: 10,
-        selected: false,
-        weight: '10kg',
+        weight: '1kg',
+        amount: 2,
+        selected: true,
       },
     ],
   },
 ];
 
-const mockedAddAmount = () => {
-  cartItems = cartItems.map((cart) => ({
-    ...cart,
-    items: cart.items.map((item) => ({ ...item, amount: item.amount + 1 })),
-  }));
-};
-
-const mockedRemoveAmount = () => {
-  cartItems = cartItems.map((cart) => ({
-    ...cart,
-    items: cart.items.map((item) => ({ ...item, amount: item.amount - 1 })),
-  }));
-};
-
-let containerComp: HTMLElement;
-let unMountComponent: () => void;
+const renderCart = (overrides: Partial<Parameters<typeof TopbarCartItems>[0]> = {}) =>
+  renderWithProviders(
+    <TopbarCartItems
+      cartItems={cartItems}
+      totalPrice="R$ 20,00"
+      whatsAppText="pedido"
+      addAmount={vi.fn()}
+      removeAmount={vi.fn()}
+      clearItems={vi.fn()}
+      {...overrides}
+    />,
+  );
 
 describe('Component: TopbarCartItems', () => {
-  beforeEach(() => {
-    const { container, unmount } = renderWithTheme(
-      <TopbarCartItems
-        addAmount={mockedAddAmount}
-        whatsAppText=""
-        cartItems={cartItems}
-        clearItems={jest.fn()}
-        removeAmount={mockedRemoveAmount}
-        totalPrice="mocked totalPrice"
-      />,
+  it('mostra itens, quantidade e total', () => {
+    renderCart();
+
+    expect(screen.getByText('Nhoque')).toBeInTheDocument();
+    expect(screen.getByText('Tradicional')).toBeInTheDocument();
+    expect(screen.getByText('x2')).toBeInTheDocument();
+    expect(screen.getAllByText(/R\$\s*20,00/)).toHaveLength(2);
+    expect(screen.getByText(/Total:\s*R\$\s*20,00/)).toBeInTheDocument();
+  });
+
+  it('dispara addAmount e removeAmount com os ids corretos', async () => {
+    const addAmount = vi.fn();
+    const removeAmount = vi.fn();
+    renderCart({ addAmount, removeAmount });
+
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Adicionar uma unidade de Tradicional' }),
     );
-    containerComp = container;
-    unMountComponent = unmount;
-  });
+    expect(addAmount).toHaveBeenCalledWith('cat-1', 'item-1');
 
-  it('should render correctly', () => {
-    expect(containerComp).toMatchSnapshot();
-  });
-
-  it('should test addAmount function', async () => {
-    await userEvent.click(screen.getByTestId('AddIcon'));
-
-    waitFor(() => expect(screen.getByText(/x2/i)).toBeInTheDocument());
-  });
-
-  it('should test removeAmount function', async () => {
-    await userEvent.click(screen.getByTestId('RemoveIcon'));
-    waitFor(() => expect(screen.getByText(/x1/i)).toBeInTheDocument());
-  });
-
-  it('should test empty cart', async () => {
-    unMountComponent();
-    renderWithTheme(
-      <TopbarCartItems
-        addAmount={jest.fn()}
-        whatsAppText=""
-        cartItems={[]}
-        clearItems={jest.fn()}
-        removeAmount={jest.fn()}
-        totalPrice="mocked totalPrice"
-      />,
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Remover uma unidade de Tradicional' }),
     );
+    expect(removeAmount).toHaveBeenCalledWith('cat-1', 'item-1');
+  });
 
-    expect(
-      screen.getByRole('heading', {
-        name: /carrinho vazio!/i,
-      }),
-    ).toBeInTheDocument();
+  it('mostra o estado vazio', () => {
+    renderCart({ cartItems: [] });
+
+    expect(screen.getByText('Carrinho vazio!')).toBeInTheDocument();
+  });
+
+  it('limpa o carrinho e monta o link do WhatsApp', async () => {
+    const clearItems = vi.fn();
+    renderCart({ clearItems });
+
+    await userEvent.click(screen.getByRole('button', { name: 'Limpar' }));
+    expect(clearItems).toHaveBeenCalled();
+
+    expect(screen.getByRole('link', { name: /me manda no zap/i })).toHaveAttribute(
+      'href',
+      'https://wa.me/5511910371645?text=pedido',
+    );
   });
 });

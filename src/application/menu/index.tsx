@@ -1,15 +1,20 @@
-import { createContext, ReactNode } from 'react';
+import { createContext, type ReactNode, useEffect } from 'react';
 import { menuReducer } from './menuReducer';
+import { saveCartItems } from './menuReducer/storage/localStorage';
 
 type MenuContextProps = ReturnType<typeof menuReducer>;
 
 export const MenuContext = createContext({} as MenuContextProps);
 
-type MenuProviderPros = Partial<Record<'children', ReactNode>>;
+type MenuProviderProps = Partial<Record<'children', ReactNode>>;
 
-export function MenuProvider({ children }: MenuProviderPros) {
+export function MenuProvider({ children }: MenuProviderProps) {
   const menuProvider = menuReducer();
-  return (
-    <MenuContext.Provider value={menuProvider}>{children}</MenuContext.Provider>
-  );
+  const { menuState } = menuProvider.data;
+
+  useEffect(() => {
+    saveCartItems(menuState);
+  }, [menuState]);
+
+  return <MenuContext.Provider value={menuProvider}>{children}</MenuContext.Provider>;
 }

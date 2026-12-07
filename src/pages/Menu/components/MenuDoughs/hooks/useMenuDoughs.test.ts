@@ -1,24 +1,9 @@
-import { act, renderHook } from '@testing-library/react';
-import { ResultHook } from '@shared/utils/types';
 import { MenuProvider } from '@application/menu';
+import type { ResultHook } from '@shared/utils/types';
+import { act, renderHook } from '@testing-library/react';
 import { useMenuDoughs } from './useMenuDoughs';
 
 let resultHook: ResultHook<typeof useMenuDoughs>;
-
-jest.mock('@mui/material', () => ({
-  __esModule: true,
-  useTheme: () => ({
-    breakpoints: {
-      up: jest.fn(),
-    },
-  }),
-  useMediaQuery: jest
-    .fn()
-    .mockReturnValueOnce(true)
-    .mockReturnValueOnce(true)
-    .mockReturnValueOnce(true)
-    .mockReturnValueOnce(false),
-}));
 
 describe('useMenuDoughs Hook', () => {
   beforeEach(() => {
@@ -28,22 +13,17 @@ describe('useMenuDoughs Hook', () => {
     resultHook = result;
   });
 
-  it('should test addToCart Function', () => {
-    const spy = jest.spyOn(resultHook.current.functions, 'onAddItemToCart');
-    act(() =>
-      resultHook.current.functions.onAddItemToCart(
-        'mock categoryId',
-        'mock itemId',
-      ),
-    );
-    expect(spy).toHaveBeenCalled();
-  });
+  it('adiciona um item ao carrinho', () => {
+    const category = resultHook.current.data.menuState[0];
+    const item = category.items[0];
+    const spy = vi.spyOn(resultHook.current.functions, 'onAddItemToCart');
 
-  it('should test desktop resolution with useMediaQuery', () => {
-    expect(resultHook.current.data.imageListCols).toBe(3);
-  });
+    act(() => resultHook.current.functions.onAddItemToCart(category.id, item.id));
 
-  it('should test mobile resolution with useMediaQuery', () => {
-    expect(resultHook.current.data.imageListCols).toBe(1);
+    expect(spy).toHaveBeenCalledWith(category.id, item.id);
+    expect(resultHook.current.data.menuState[0].items[0]).toMatchObject({
+      selected: true,
+      amount: 1,
+    });
   });
 });

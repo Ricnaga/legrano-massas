@@ -1,34 +1,42 @@
 name: ci
+
 on:
   pull_request:
-    types: [opened, reopened]
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  build:
+  quality:
     runs-on: ubuntu-latest
     steps:
-      - name: checkout repository
-        uses: actions/checkout@v3
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - name: setup node
-        uses: actions/setup-node@v3
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
-          node-version: 16.15.x
+          node-version: 24
+          cache: pnpm
 
       - name: Install dependencies
-        run: yarn install
+        run: pnpm install --frozen-lockfile
 
-      - name: Linting code
-        run: yarn lint:fix
+      - name: Lint
+        run: pnpm lint
 
-      - name: Type check
-        run: yarn typecheck
+      - name: Typecheck
+        run: pnpm typecheck
 
-      - name: Jest
-        run: yarn test --bail
-
-      - name: Linting styles
-        run: prettier --write
+      - name: Test
+        run: pnpm test:run
 
       - name: Build
-        run: yarn build
+        run: pnpm build

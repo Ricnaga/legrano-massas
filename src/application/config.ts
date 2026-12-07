@@ -1,1 +1,1 @@
-export const STORAGE_KEY = String(process.env.REACT_APP_STORAGE_KEY);
+export const STORAGE_KEY = import.meta.env.VITE_STORAGE_KEY ?? 'legrano-cart';

@@ -1,31 +1,35 @@
-import { Link, Typography } from '@mui/material';
+import clsx from 'clsx';
+import { NavLink } from 'react-router-dom';
+
+const links = [
+  {
+    name: 'Home',
+    source: '/',
+  },
+  {
+    name: 'Menu',
+    source: '/menu',
+  },
+];
 
 export function TopbarNav() {
-  const url = [
-    {
-      name: 'Home',
-      source: '/',
-    },
-    {
-      name: 'Menu',
-      source: '/menu',
-    },
-  ];
   return (
-    <>
-      {url.map(({ name, source }) => (
-        <Link
+    <nav aria-label="Navegação principal" className="flex items-center gap-1 sm:gap-2">
+      {links.map(({ name, source }) => (
+        <NavLink
           key={source}
-          underline="hover"
-          color="secondary"
-          href={source}
-          marginX={1}
+          to={source}
+          end={source === '/'}
+          className={({ isActive }) =>
+            clsx(
+              'rounded-full px-3 py-1.5 font-display text-xl text-secondary transition-colors hover:bg-secondary/10 hover:text-secondary-dark sm:text-2xl',
+              isActive && 'bg-secondary/15',
+            )
+          }
         >
-          <Typography variant="h3" color="secondary">
-            {name}
-          </Typography>
-        </Link>
+          {name}
+        </NavLink>
       ))}
-    </>
+    </nav>
   );
 }

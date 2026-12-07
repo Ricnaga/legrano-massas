@@ -1,4 +1,4 @@
-import { MenuReducerData } from '..';
+import type { MenuReducerData } from '..';
 
 export const lasanha: MenuReducerData = {
   id: Math.random().toString(),

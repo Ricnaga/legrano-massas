@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { HomePage } from '../../pages/Home/HomePage';
 import { MenuPage } from '../../pages/Menu/MenuPage';

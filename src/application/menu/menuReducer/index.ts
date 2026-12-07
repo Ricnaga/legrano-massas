@@ -1,11 +1,6 @@
 import { useReducer } from 'react';
 import { categories } from './categories';
-import {
-  clearCartItems,
-  getCartItems,
-  saveCartItems,
-  updateCartItems,
-} from './storage/localStorage';
+import { getCartItems } from './storage/localStorage';
 
 export type MenuReducerData = {
   id: string;
@@ -28,79 +23,73 @@ export enum MenuActionsType {
 }
 
 export type MenuState = Array<MenuReducerData>;
-type MenuActions = {
+
+export type MenuAction = {
   action: MenuActionsType;
   payload: Record<'categoryId' | 'itemId', string | null>;
 };
 
-const openMenu = (state: MenuState, { action, payload }: MenuActions) => {
+export const menuReducerHandler = (
+  state: MenuState,
+  { action, payload }: MenuAction,
+): MenuState => {
   switch (action) {
-    case MenuActionsType.ADD_TO_CART: {
-      const addedItemToCart = state.map((selectedState) =>
+    case MenuActionsType.ADD_TO_CART:
+      return state.map((selectedState) =>
         selectedState.id === payload.categoryId
           ? {
               ...selectedState,
               items: selectedState.items.map((item) =>
-                item.id === payload.itemId
-                  ? { ...item, selected: true, amount: 1 }
-                  : item,
+                item.id === payload.itemId ? { ...item, selected: true, amount: 1 } : item,
               ),
             }
           : selectedState,
       );
-      saveCartItems(addedItemToCart);
-      return addedItemToCart;
-    }
-    case MenuActionsType.ADD_AMOUNT: {
-      const addedAmountToItems = state.map((selectedState) =>
+
+    case MenuActionsType.ADD_AMOUNT:
+      return state.map((selectedState) =>
         selectedState.id === payload.categoryId
           ? {
               ...selectedState,
               items: selectedState.items.map((item) =>
-                item.id === payload.itemId
-                  ? { ...item, amount: item.amount + 1 }
-                  : item,
+                item.id === payload.itemId ? { ...item, amount: item.amount + 1 } : item,
               ),
             }
           : selectedState,
       );
-      updateCartItems(addedAmountToItems);
-      return addedAmountToItems;
-    }
-    case MenuActionsType.REMOVE_FROM_CART: {
-      const filteredCartItems = state.map((selectedState) =>
+
+    case MenuActionsType.REMOVE_FROM_CART:
+      return state.map((selectedState) =>
         selectedState.id === payload.categoryId
           ? {
               ...selectedState,
               items: selectedState.items.map((item) => {
-                if (item.id === payload.itemId && item.amount - 1 > 0) {
+                if (item.id !== payload.itemId) {
+                  return item;
+                }
+
+                if (item.amount - 1 > 0) {
                   return { ...item, amount: item.amount - 1 };
                 }
 
-                if (item.id === payload.itemId && item.amount - 1 === 0) {
-                  return { ...item, amount: 0, selected: false };
-                }
-
-                return item;
+                return { ...item, amount: 0, selected: false };
               }),
             }
           : selectedState,
       );
-      updateCartItems(filteredCartItems);
-      return filteredCartItems;
-    }
+
     case MenuActionsType.CLEAR_CART:
-      clearCartItems();
       return categories;
+
     default:
       return state;
   }
 };
 
 export const menuReducer = () => {
-  const STORED_CATEGORIES = getCartItems() ?? categories;
-
-  const [menuState, dispatch] = useReducer(openMenu, STORED_CATEGORIES);
+  const [menuState, dispatch] = useReducer(menuReducerHandler, undefined, () => {
+    return getCartItems() ?? categories;
+  });
 
   return {
     data: {

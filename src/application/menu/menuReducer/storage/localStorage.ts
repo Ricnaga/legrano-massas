@@ -1,17 +1,12 @@
 import { STORAGE_KEY } from '@application/config';
-import { MenuReducerData } from '..';
+import type { MenuState } from '..';
 
-export const saveCartItems = (selectedCartItems: Array<MenuReducerData>) =>
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(selectedCartItems));
+export const saveCartItems = (cartItems: MenuState) =>
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(cartItems));
 
-export const getCartItems = (): Array<MenuReducerData> | null => {
+export const getCartItems = (): MenuState | null => {
   const localCartItems = localStorage.getItem(STORAGE_KEY);
   return localCartItems ? JSON.parse(localCartItems) : null;
 };
 
-export const updateCartItems = (updatedCartItems: Array<MenuReducerData>) => {
-  localStorage.removeItem(STORAGE_KEY);
-  saveCartItems(updatedCartItems);
-};
-
-export const clearCartItems = () => localStorage.clear();
+export const removeCartItems = () => localStorage.removeItem(STORAGE_KEY);

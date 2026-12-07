@@ -1,26 +1,15 @@
-import { CardMedia, Fade, Grid, Grow } from '@mui/material';
 import logo from '@assets/logo.png';
 import { HomeContacts } from './components/HomeContacts/HomeContacts';
-import { StyledGrid } from './HomePage.styled';
 
 export function HomePage() {
   return (
-    <StyledGrid
-      container
-      flexDirection="column"
-      alignItems="center"
-      justifyContent="space-evenly"
-    >
-      <Grid paddingX={1}>
-        <Grow in>
-          <CardMedia component="img" alt="Logo do Legrano" src={logo} />
-        </Grow>
-      </Grid>
-      <Fade in>
-        <Grid>
-          <HomeContacts />
-        </Grid>
-      </Fade>
-    </StyledGrid>
+    <main className="flex min-h-[calc(100dvh-4rem)] flex-col items-center justify-evenly gap-8 px-4 py-8">
+      <img
+        src={logo}
+        alt="Logo do Legrano"
+        className="max-h-[45vh] w-auto max-w-full object-contain"
+      />
+      <HomeContacts />
+    </main>
   );
 }

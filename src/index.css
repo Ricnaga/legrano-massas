@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-default: #6c844c;
+  --color-brand-paper: #e1e4bc;
+
+  --color-primary: #d0b474;
+  --color-primary-dark: #edca61;
+  --color-primary-light: #ecce9a;
+
+  --color-secondary: #5a4b2a;
+  --color-secondary-dark: #664a1e;
+  --color-secondary-light: #ae8a50;
+
+  --color-accent: #c74213;
+  --color-danger: #c82b0d;
+
+  --color-ink: #fcecdc;
+  --color-ink-contrast: #5e3923;
+
+  --font-display: "Ibarra Real Nova", serif;
+
+  --radius-card: 0.75rem;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-brand-default);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}

@@ -1,24 +1,25 @@
-import { ReactNode } from 'react';
-import { Facebook, Instagram, WhatsApp } from '@mui/icons-material';
-import { Grid, Link, Typography } from '@mui/material';
+import { FacebookIcon, InstagramIcon, WhatsAppIcon } from '@shared/components/icons/SocialIcons';
+import type { ComponentType } from 'react';
 
-type Contacts = Array<
-  { icon: JSX.Element | ReactNode } & Record<'source' | 'title', string>
->;
+type Contact = {
+  icon: ComponentType<{ className?: string }>;
+  source: string;
+  title: string;
+};
 
-const contacts: Contacts = [
+const contacts: Array<Contact> = [
   {
-    icon: <WhatsApp fontSize="large" />,
+    icon: WhatsAppIcon,
     source: 'https://wa.me/5511910371645',
     title: '(11) 91037-1645',
   },
   {
-    icon: <Instagram fontSize="large" />,
+    icon: InstagramIcon,
     source: 'https://www.instagram.com/legrano_',
     title: '@legrano_',
   },
   {
-    icon: <Facebook fontSize="large" />,
+    icon: FacebookIcon,
     source: 'https://pt-br.facebook.com/legrano.culinariaartesanal',
     title: 'legrano.culinariaartesanal',
   },
@@ -26,17 +27,20 @@ const contacts: Contacts = [
 
 export function HomeContacts() {
   return (
-    <Grid flexDirection="column">
-      {contacts.map(({ icon, source, title }) => (
-        <Grid container alignItems="center" key={title}>
-          {icon}
-          <Typography variant="body2">
-            <Link href={source} marginLeft={1}>
-              {title}
-            </Link>
-          </Typography>
-        </Grid>
+    <ul className="flex flex-col gap-3">
+      {contacts.map(({ icon: Icon, source, title }) => (
+        <li key={title}>
+          <a
+            href={source}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-3 text-ink transition-colors hover:text-primary-light"
+          >
+            <Icon className="size-7" />
+            <span className="text-lg">{title}</span>
+          </a>
+        </li>
       ))}
-    </Grid>
+    </ul>
   );
 }

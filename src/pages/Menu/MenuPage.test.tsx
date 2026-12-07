@@ -1,9 +1,11 @@
-import { renderWithTheme } from '@application/test/testing-library';
+import { renderWithProviders, screen } from '@application/test/testing-library';
 import { MenuPage } from './MenuPage';
 
 describe('Page: MenuPage', () => {
-  it('should render correctly', () => {
-    const { container } = renderWithTheme(<MenuPage />);
-    expect(container).toMatchSnapshot();
+  it('renderiza as categorias do cardápio', () => {
+    renderWithProviders(<MenuPage />);
+
+    expect(screen.getByRole('heading', { name: 'Cardápio Legrano' })).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(10);
   });
 });

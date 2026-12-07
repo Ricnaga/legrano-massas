@@ -1,4 +1,4 @@
-import { MenuReducerData } from '..';
+import type { MenuReducerData } from '..';
 
 export const rondele: MenuReducerData = {
   id: Math.random().toString(),

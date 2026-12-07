@@ -1,9 +1,7 @@
-import { useTheme, useMediaQuery } from '@mui/material';
 import { useMenuContext } from '@application/menu/hooks/useMenuContext';
 import { MenuActionsType } from '@application/menu/menuReducer';
 
 export const useMenuDoughs = () => {
-  const { breakpoints } = useTheme();
   const {
     data: { menuState },
     functions: { dispatchMenu },
@@ -15,10 +13,8 @@ export const useMenuDoughs = () => {
       payload: { categoryId, itemId },
     });
 
-  const imageListCols = useMediaQuery(breakpoints.up('md')) ? 3 : 1;
-
   return {
-    data: { menuState, imageListCols },
+    data: { menuState },
     functions: { onAddItemToCart },
   };
 };

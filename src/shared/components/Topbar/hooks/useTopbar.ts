@@ -1,7 +1,7 @@
-import { useState } from 'react';
 import { useMenuContext } from '@application/menu/hooks/useMenuContext';
 import { MenuActionsType } from '@application/menu/menuReducer';
 import { getBRL } from '@shared/utils/number';
+import { useState } from 'react';
 
 export const useTopbar = () => {
   const {

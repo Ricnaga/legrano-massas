@@ -1,31 +1,26 @@
 import { MenuProvider } from '@application/menu';
-import { theme } from '@application/theme/mui/theme';
-import { ThemeProvider } from '@mui/material';
 import {
-  render,
-  RenderResult,
-  screen,
-  renderHook,
-  fireEvent,
   act,
+  fireEvent,
+  type RenderResult,
+  render,
+  renderHook,
+  screen,
   waitFor,
 } from '@testing-library/react';
 import testingUserEvent from '@testing-library/user-event';
-import { ReactNode } from 'react';
+import type { ReactElement } from 'react';
+import { MemoryRouter } from 'react-router-dom';
 
-const renderWithTheme = (children: ReactNode): RenderResult =>
-  render(<ThemeProvider theme={theme}>{children}</ThemeProvider>, {
-    wrapper: MenuProvider,
+const renderWithProviders = (ui: ReactElement): RenderResult =>
+  render(ui, {
+    wrapper: ({ children }) => (
+      <MenuProvider>
+        <MemoryRouter>{children}</MemoryRouter>
+      </MenuProvider>
+    ),
   });
 
 const userEvent = testingUserEvent.setup();
 
-export {
-  userEvent,
-  renderWithTheme,
-  screen,
-  renderHook,
-  fireEvent,
-  act,
-  waitFor,
-};
+export { act, fireEvent, renderHook, renderWithProviders, screen, userEvent, waitFor };
