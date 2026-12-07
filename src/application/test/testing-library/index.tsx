@@ -10,7 +10,7 @@ import {
 } from '@testing-library/react';
 import testingUserEvent from '@testing-library/user-event';
 import type { ReactElement } from 'react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter } from 'react-router';
 
 const renderWithProviders = (ui: ReactElement): RenderResult =>
   render(ui, {
