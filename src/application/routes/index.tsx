@@ -1,14 +1,29 @@
-import type { ReactNode } from 'react';
+import { lazy, type ReactNode, Suspense } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { HomePage } from '../../pages/Home/HomePage';
-import { MenuPage } from '../../pages/Menu/MenuPage';
+
+const MenuPage = lazy(() =>
+  import('../../pages/Menu/MenuPage').then((module) => ({ default: module.MenuPage })),
+);
+
+function PageFallback() {
+  return (
+    <main className="flex min-h-[calc(100dvh-4rem)] items-center justify-center px-4">
+      <p role="status" className="font-display text-xl text-ink">
+        Carregando cardápio…
+      </p>
+    </main>
+  );
+}
 
 function AllRoutes() {
   return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/menu" element={<MenuPage />} />
-    </Routes>
+    <Suspense fallback={<PageFallback />}>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/menu" element={<MenuPage />} />
+      </Routes>
+    </Suspense>
   );
 }
 
