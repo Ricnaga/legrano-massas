@@ -1,0 +1,9 @@
+node_modules
+.next
+.coverage
+coverage
+dist
+pnpm-lock.yaml
+*.png
+*.jpg
+*.jpeg
