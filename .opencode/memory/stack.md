@@ -40,6 +40,15 @@ Versões de referência (npm, dez/2026). Atualizar este arquivo quando uma depen
 }
 ```
 
+## Configuração
+
+- `vite.config.ts` — apenas build/app: plugins (`react`, `tailwindcss`) e aliases.
+- `vitest.config.ts` — testes: estende o `vite.config.ts` via `mergeConfig` e define
+  `environment`, `setupFiles` e `coverage`.
+- Quando existe `vitest.config.ts`, o Vitest ignora o `vite.config.ts`; por isso o
+  merge é obrigatório para herdar plugins e aliases.
+- `tsconfig` inclui `vite.config.ts` e `vitest.config.ts` no typecheck.
+
 ## TypeScript
 
 - TS 7 é o compilador nativo (Go). O projeto usa `tsc --noEmit`; a **API JS do compilador** ainda não está pronta.

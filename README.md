@@ -105,10 +105,18 @@ src/
 
 ## Qualidade
 
-- Biome roda no pre-commit via lefthook; `typecheck` e testes rodam no pre-push.
+- **Prettier e ESLint não são usados**; o Biome faz lint, formatação e organização
+  de imports.
+- `pnpm lint` roda no CI; no pre-commit, o lefthook roda o Biome apenas nos arquivos
+  staged (com correção automática).
+- `pnpm typecheck` e `pnpm test:run` rodam no pre-push.
 - O CI (`.github/workflows/pull-request.yml`) executa lint, typecheck, testes e
   build em cada PR e push na `main`.
-- Testes ficam ao lado do alvo (`*.test.ts`, `*.test.tsx`) e usam Testing Library.
+- Testes ficam ao lado do alvo (`*.test.ts`, `*.test.tsx`) e usam Vitest + Testing
+  Library. O Vitest usa o runner como framework de teste; o Testing Library
+  renderiza e consulta os componentes.
+- A configuração de testes fica em `vitest.config.ts`, que estende o
+  `vite.config.ts` via `mergeConfig` para herdar plugins, aliases e resolução.
 
 ## Deploy
 
