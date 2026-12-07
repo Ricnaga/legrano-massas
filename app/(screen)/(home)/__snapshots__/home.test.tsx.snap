@@ -1,0 +1,103 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Page: Home should render correctly 1`] = `
+<div>
+  <div
+    class="page_containerStyles__ajh3jd0"
+  >
+    <div>
+      <img
+        alt="logo"
+        class="page_imgStyles__ajh3jd1"
+        data-nimg="1"
+        decoding="async"
+        height="600"
+        loading="lazy"
+        src="/_next/image?url=%2Flogo.png&w=1920&q=75"
+        srcset="/_next/image?url=%2Flogo.png&w=828&q=75 1x, /_next/image?url=%2Flogo.png&w=1920&q=75 2x"
+        style="color: transparent;"
+        width="800"
+      />
+    </div>
+    <div
+      class="page_bibliographyStyles__ajh3jd2"
+    >
+      <h3
+        class="typography_styles__1r3e4fn0 typography_styles_align_left__1r3e4fn1 typography_styles_variant_h3__1r3e4fn6"
+      >
+        Legrano
+      </h3>
+      <div
+        class="page_descriptionStyles__ajh3jd3"
+      >
+        <p
+          class="typography_styles__1r3e4fn0 typography_styles_align_left__1r3e4fn1 typography_styles_variant_p__1r3e4fna"
+        >
+          Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
+    eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+    enim ad minim veniam, quis nostrud exercitation ullamco laboris
+    nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
+    reprehenderit in voluptate velit esse cillum dolore eu fugiat
+    nulla pariatur. Excepteur sint occaecat cupidatat non proident,
+    sunt in culpa qui officia deserunt mollit anim id est laborum
+        </p>
+        <p
+          class="typography_styles__1r3e4fn0 typography_styles_align_left__1r3e4fn1 typography_styles_variant_p__1r3e4fna"
+        >
+          Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
+    eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+    enim ad minim veniam, quis nostrud exercitation ullamco laboris
+    nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
+    reprehenderit in voluptate velit esse cillum dolore eu fugiat
+    nulla pariatur. Excepteur sint occaecat cupidatat non proident,
+    sunt in culpa qui officia deserunt mollit anim id est laborum
+        </p>
+        <p
+          class="typography_styles__1r3e4fn0 typography_styles_align_left__1r3e4fn1 typography_styles_variant_p__1r3e4fna"
+        >
+          Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
+    eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+    enim ad minim veniam, quis nostrud exercitation ullamco laboris
+    nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
+    reprehenderit in voluptate velit esse cillum dolore eu fugiat
+    nulla pariatur. Excepteur sint occaecat cupidatat non proident,
+    sunt in culpa qui officia deserunt mollit anim id est laborum
+        </p>
+        <p
+          class="typography_styles__1r3e4fn0 typography_styles_align_left__1r3e4fn1 typography_styles_variant_p__1r3e4fna"
+        >
+          Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
+    eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+    enim ad minim veniam, quis nostrud exercitation ullamco laboris
+    nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
+    reprehenderit in voluptate velit esse cillum dolore eu fugiat
+    nulla pariatur. Excepteur sint occaecat cupidatat non proident,
+    sunt in culpa qui officia deserunt mollit anim id est laborum
+        </p>
+        <p
+          class="typography_styles__1r3e4fn0 typography_styles_align_left__1r3e4fn1 typography_styles_variant_p__1r3e4fna"
+        >
+          Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
+    eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+    enim ad minim veniam, quis nostrud exercitation ullamco laboris
+    nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
+    reprehenderit in voluptate velit esse cillum dolore eu fugiat
+    nulla pariatur. Excepteur sint occaecat cupidatat non proident,
+    sunt in culpa qui officia deserunt mollit anim id est laborum
+        </p>
+        <p
+          class="typography_styles__1r3e4fn0 typography_styles_align_left__1r3e4fn1 typography_styles_variant_p__1r3e4fna"
+        >
+          Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
+    eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+    enim ad minim veniam, quis nostrud exercitation ullamco laboris
+    nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
+    reprehenderit in voluptate velit esse cillum dolore eu fugiat
+    nulla pariatur. Excepteur sint occaecat cupidatat non proident,
+    sunt in culpa qui officia deserunt mollit anim id est laborum
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;

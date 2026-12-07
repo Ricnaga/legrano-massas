@@ -8,6 +8,33 @@ const createJestConfig = nextJest({
   dir: './',
 });
 
+const CSS_TRANSFORM_KEY = '\\.css\\.ts$';
+const NEXT_CSS_MOCK_KEY = '^.+\\.(css|sass|scss)$';
+
+const withVanillaExtractTransforms = (resolvedConfig: Config): Config => {
+  const { transform = {}, moduleNameMapper = {} } = resolvedConfig;
+  const cssTransform = transform[CSS_TRANSFORM_KEY];
+
+  // O next/jest mapeia qualquer import `.css` para um style mock antes de
+  // resolver o arquivo `.css.ts` do vanilla-extract. Removemos esse mapper
+  // (o projeto não tem CSS puro) e colocamos o transform do vanilla-extract
+  // antes do SWC.
+  const { [NEXT_CSS_MOCK_KEY]: _cssMock, ...projectModuleNameMapper } =
+    moduleNameMapper;
+  const { [CSS_TRANSFORM_KEY]: _css, ...otherTransforms } = transform;
+
+  return {
+    ...resolvedConfig,
+    moduleNameMapper: projectModuleNameMapper,
+    transform: cssTransform
+      ? {
+          [CSS_TRANSFORM_KEY]: cssTransform,
+          ...otherTransforms,
+        }
+      : transform,
+  };
+};
+
 const config: Config = {
   clearMocks: true,
   collectCoverageFrom: [
@@ -38,4 +65,8 @@ const config: Config = {
   },
 };
 
-export default createJestConfig(config);
+export default async (): Promise<Config> => {
+  const resolvedConfig = await createJestConfig(config)();
+
+  return withVanillaExtractTransforms(resolvedConfig);
+};
