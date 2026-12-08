@@ -1,96 +1,45 @@
 # CI/CD — GitHub Actions + Vercel
 
 Arquivo: `.github/workflows/vercel.yaml`
-Nome: **Vercel Production Deployment**
+Nome: **CI & Deploy**
 
 ## Estrutura atual
 
 ```text
-Linting (ubuntu-latest)
+quality (ubuntu-latest), em push para main e pull_request
   actions/checkout@v4
-  pnpm/action-setup@v4 (version: 9)
-  actions/setup-node@v4 (node-version: 20, cache: pnpm)
-  pnpm install
+  pnpm/action-setup@v4 (version: 11)
+  actions/setup-node@v4 (node-version: 24, cache: pnpm)
+  pnpm install --frozen-lockfile
   pnpm typecheck
-  pnpm lint:fix          # ❌ corrigir no CI
-  pnpm prettier --write . # ❌ corrigir no CI
+  pnpm lint
+  pnpm exec prettier --check .
+  pnpm test --ci
+  pnpm build
 
-Deploy-Production (needs: Linting)
+deploy (needs: quality, só push em main)
   vercel pull --yes --environment=production
   vercel build --prod
   vercel deploy --prebuilt --prod
 ```
 
-- Trigger atual: `push` na branch `feature/nextjs` (ajustar para `main` após o
-  merge).
-
-## Problemas a corrigir
-
-1. **Node 20** não atende ESLint 10/commitlint 21 (exigem Node >= 22.12). Usar
-   Node 22 LTS ou 24.
-2. `pnpm install` sem `--frozen-lockfile` → build não reprodutível.
-3. `lint:fix` e `prettier --write` alteram arquivos no CI. Trocar por
-   `pnpm lint` e `prettier --check .`.
-4. Falta rodar `pnpm test --ci`.
-5. Falta `permissions: contents: read`.
-
-## Pipeline alvo
-
-```yaml
-name: CI & Deploy
-on:
-  push:
-    branches: [main]
-  pull_request:
-
-permissions:
-  contents: read
-
-jobs:
-  quality:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 11
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm typecheck
-      - run: pnpm lint
-      - run: pnpm exec prettier --check .
-      - run: pnpm test --ci
-
-  deploy:
-    needs: quality
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    env:
-      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 11
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: pnpm
-      - run: pnpm add --global vercel@latest
-      - run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
-      - run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
-      - run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
-```
+- `permissions: contents: read`.
+- Sem `--fix`/`--write` no CI; lint e formatação são verificações.
+- Node 24 atende ESLint 10 (`^20.19 || ^22.13 || >=24`) e `eslint-config-next` 16.
 
 ## Secrets
 
 - `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` via GitHub Secrets.
 - Nunca imprimir tokens em logs.
 - Variáveis de produção ficam no painel da Vercel.
+- Só o escopo de DevOps altera `.github/`, Vercel ou variáveis de ambiente.
+
+## Cuidados
+
+- O build usa `next build --webpack` (plugin vanilla-extract).
+- `pnpm install` no CI sempre com `--frozen-lockfile`.
+- O `pnpm-workspace.yaml` precisa permitir os builds (`@swc/core`, `esbuild`,
+  `lefthook`) para o install não falhar como `ERR_PNPM_IGNORED_BUILDS`.
 
 ## Referências
 

@@ -19,9 +19,11 @@ const withVanillaExtractTransforms = (resolvedConfig: Config): Config => {
   // resolver o arquivo `.css.ts` do vanilla-extract. Removemos esse mapper
   // (o projeto não tem CSS puro) e colocamos o transform do vanilla-extract
   // antes do SWC.
-  const { [NEXT_CSS_MOCK_KEY]: _cssMock, ...projectModuleNameMapper } =
-    moduleNameMapper;
-  const { [CSS_TRANSFORM_KEY]: _css, ...otherTransforms } = transform;
+  const projectModuleNameMapper = { ...moduleNameMapper };
+  delete projectModuleNameMapper[NEXT_CSS_MOCK_KEY];
+
+  const otherTransforms = { ...transform };
+  delete otherTransforms[CSS_TRANSFORM_KEY];
 
   return {
     ...resolvedConfig,
@@ -65,8 +67,10 @@ const config: Config = {
   },
 };
 
-export default async (): Promise<Config> => {
+const getJestConfig = async (): Promise<Config> => {
   const resolvedConfig = await createJestConfig(config)();
 
   return withVanillaExtractTransforms(resolvedConfig);
 };
+
+export default getJestConfig;

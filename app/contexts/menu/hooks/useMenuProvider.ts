@@ -114,7 +114,13 @@ const reducer = (state: MenuState, { action, payload }: MenuActions) => {
   }
 };
 
-const initialState = getCartItems() || categories;
+const getInitialState = (fallback: MenuState): MenuState => {
+  if (typeof window === 'undefined') {
+    return fallback;
+  }
+
+  return getCartItems() || fallback;
+};
 
 export type MenuContextProps = {
   state: MenuState;
@@ -122,7 +128,7 @@ export type MenuContextProps = {
 };
 
 export const useMenuProvider = (baseProps: PropsWithChildren) => {
-  const [state, dispatch] = useReducer(reducer, initialState);
+  const [state, dispatch] = useReducer(reducer, categories, getInitialState);
 
   const providerProps: ProviderProps<MenuContextProps> = {
     ...baseProps,

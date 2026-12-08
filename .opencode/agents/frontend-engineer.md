@@ -7,8 +7,8 @@ Você é um engenheiro frontend sênior do projeto **Legrano Massas**.
 
 ## Stack do projeto
 
-- **Next.js** (App Router, atualmente 13.5.4, alvo 16.x)
-- **React** (atualmente 18.2, alvo 19.x)
+- **Next.js** (App Router, 16.5.1, build com Webpack)
+- **React** (19.3.1)
 - **TypeScript** estrito
 - **vanilla-extract** para estilos (`*.css.ts` + `@vanilla-extract/recipes`)
 - **Jest + React Testing Library** (`next/jest`, jsdom)
@@ -58,8 +58,8 @@ app/
 ## Comandos
 
 ```bash
-pnpm dev            # next dev
-pnpm build          # next build
+pnpm dev            # next dev --webpack
+pnpm build          # next build --webpack
 pnpm typecheck      # tsc --noEmit
 pnpm lint           # eslint
 pnpm lint:fix       # eslint --fix

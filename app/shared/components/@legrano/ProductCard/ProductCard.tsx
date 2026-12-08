@@ -3,7 +3,7 @@ import { Typography } from '../../Typography/Typography';
 import { UseProductCardProps, useProductCard } from './hooks/useProductCard';
 import { card, description, title } from './productcard.css';
 
-interface ProductCardProps extends UseProductCardProps {}
+type ProductCardProps = UseProductCardProps;
 
 export function ProductCard(props: ProductCardProps) {
   const { categories, children, hasScroll, variant, noCategories } =
@@ -17,7 +17,7 @@ export function ProductCard(props: ProductCardProps) {
         </Typography>
       ) : (
         categories.map((category) => (
-          <div className={card()} key={Math.random()}>
+          <div className={card()} key={category.name}>
             <p className={title()}>
               {category.name} - {category.price}
             </p>

@@ -1,8 +1,7 @@
 # vanilla-extract
 
-- **Versões atuais:** `@vanilla-extract/css` 1.15.3, `recipes` 0.5.3,
-  `next-plugin` 2.4.3, `jest-transform` 1.1.6.
-- **Alvo no upgrade Next 16:** `next-plugin` 2.5.2 (exige Next >= 16).
+- **Versões atuais:** `@vanilla-extract/css` 1.21.3, `recipes` 0.5.7,
+  `next-plugin` 2.5.2, `jest-transform` 1.1.22.
 - Única solução de estilos do projeto. **Não usar** Tailwind, CSS Modules,
   Styled Components ou `style` inline.
 
@@ -38,31 +37,25 @@ export const button = recipe({
   variants: {
     variant: {
       primary: { background: vars.color.primary },
-      ghost: { background: 'transparent' },
-    },
-  },
-});
 ```
 
-```tsx
-import { button } from './button.css';
-<button className={button({ variant: 'primary' })} />;
-```
+## Next 16
 
-## Build
+- `@vanilla-extract/next-plugin` 2.5.2 exige **Next >= 16** e depende de
+  **Webpack** → scripts usam `next dev --webpack` / `next build --webpack`.
+- `next.config.js` mantém o wrapper `createVanillaExtractPlugin()`.
+- O plugin importa módulos internos do Next; manter `next` em versão exata
+  (`16.5.1`).
 
-- Integração via `createVanillaExtractPlugin()` em `next.config.js`.
-- Com Next 16, rodar `next dev --webpack` e `next build --webpack`.
-- O plugin importa módulos internos do Next → fixar `next` em versão exata.
+## Jest
 
-## Testes
+- `@vanilla-extract/jest-transform` processa `*.css.ts`.
+- `jest.config.ts` pós-processa o config do `next/jest`:
+  - remove o `moduleNameMapper` de CSS do Next (mapeava `*.css` para style mock
+    e deixava `styles` como `undefined`);
+  - coloca o transform `\.css\.ts$` **antes** do SWC.
 
-- `jest.config.ts` transforma `*.css.ts` com
-  `@vanilla-extract/jest-transform`.
-- Sem esse transform, imports de estilo quebram no Jest.
+## Referências
 
-## Regras
-
-- Tokens do tema em vez de valores mágicos (cor, espaçamento, raio, fonte).
-- Uma classe/recipe por arquivo de componente; sem CSS global novo fora do tema.
-- Não importar `*.css.ts` em Server Component que não renderiza a classe.
+- `frontend-patterns` (skill) — tema e componentes.
+- `nextjs-patterns` (skill) — integração com Next.

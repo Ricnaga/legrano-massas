@@ -7,13 +7,13 @@ vanilla-extract. Conteúdo estático, sem backend/banco/auth.
 
 | Camada          | Tecnologia                                        | Versão                 |
 | --------------- | ------------------------------------------------- | ---------------------- |
-| Framework       | Next.js (App Router)                              | 13.5.4                 |
-| UI              | React / React DOM                                 | 18.3.1                 |
-| Linguagem       | TypeScript (strict)                               | 5.5.4                  |
-| Estilos         | vanilla-extract (`css`, `recipes`, `next-plugin`) | 1.15.3 / 0.5.3 / 2.4.3 |
-| Testes          | Jest + React Testing Library                      | 29.7.0 / 16.0.0        |
-| Lint            | ESLint + `eslint-config-next`                     | 8.57.0 / 13.5.4        |
-| Formatação      | Prettier                                          | 3.3.3                  |
+| Framework       | Next.js (App Router, Webpack)                     | 16.5.1                 |
+| UI              | React / React DOM                                 | 19.3.1                 |
+| Linguagem       | TypeScript (strict)                               | 5.9.3                  |
+| Estilos         | vanilla-extract (`css`, `recipes`, `next-plugin`) | 1.21.3 / 0.5.7 / 2.5.2 |
+| Testes          | Jest + React Testing Library                      | 29.7.0 / 16.3.3        |
+| Lint            | ESLint + `eslint-config-next`                     | 10.16.0 / 16.5.1       |
+| Formatação      | Prettier                                          | 3.10.2                 |
 | Git hooks       | lefthook (substituiu husky + lint-staged)         | 2.3.2                  |
 | Commits         | commitlint + commitizen                           | 18.6.1 / 4.3.0         |
 | Package manager | pnpm                                              | 11.28.2 (lockfile v9)  |
@@ -21,8 +21,8 @@ vanilla-extract. Conteúdo estático, sem backend/banco/auth.
 ## Comandos
 
 ```bash
-pnpm dev           # next dev
-pnpm build         # next build
+pnpm dev           # next dev --webpack
+pnpm build         # next build --webpack
 pnpm start         # next start
 pnpm lint          # eslint .
 pnpm lint:fix      # eslint . --fix

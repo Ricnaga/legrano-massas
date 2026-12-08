@@ -216,18 +216,18 @@ const isEnabled = flag ?? false;
 
 ## 7. Tabela de decisão
 
-| Situação                                    | Técnica                           |
+| Situação | Técnica |
 | ------------------------------------------- | --------------------------------- | --- | --- |
-| Pré-condição / validação / erro             | Guard clause / return early       |
-| `else` após `return` ou `throw`             | Remover o `else`                  |
-| Mapear chave fechada → valor                | `Record<Key, Value>`              |
-| Mapear chave aberta → valor                 | `Partial<Record<...>>` + fallback |
-| Mapear chave → ação/handler                 | `Record<Key, Handler>`            |
-| União discriminada/enum com lógica por caso | `switch` + `assertNever`          |
-| Branch com lógica substancial própria       | Strategy / polimorfismo           |
-| Escolha entre 2 valores simples             | Ternário de uma linha             |
-| Escolha entre 3+ valores                    | Object lookup                     |
-| Default de valor                            | `??` / `                          |     | `   |
+| Pré-condição / validação / erro | Guard clause / return early |
+| `else` após `return` ou `throw` | Remover o `else` |
+| Mapear chave fechada → valor | `Record<Key, Value>` |
+| Mapear chave aberta → valor | `Partial<Record<...>>` + fallback |
+| Mapear chave → ação/handler | `Record<Key, Handler>` |
+| União discriminada/enum com lógica por caso | `switch` + `assertNever` |
+| Branch com lógica substancial própria | Strategy / polimorfismo |
+| Escolha entre 2 valores simples | Ternário de uma linha |
+| Escolha entre 3+ valores | Object lookup |
+| Default de valor | `??` / `                         |     |` |
 
 ## 8. Exceção consciente
 

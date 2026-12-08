@@ -1,14 +1,7 @@
 'use client';
 
-import { PropsWithChildren, ReactNode, useState } from 'react';
-import {
-  container,
-  tab,
-  tablist,
-  tabpanel,
-  tabpanels,
-  TabsVariant,
-} from './tabs.css';
+import { PropsWithChildren, ReactNode } from 'react';
+import { container, tab, tablist, tabpanel, tabpanels } from './tabs.css';
 import { useTabs, UseTabsProps } from './hooks/useTabs';
 
 export type TabData = PropsWithChildren<{

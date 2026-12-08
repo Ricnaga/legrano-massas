@@ -1,4 +1,5 @@
 import { ComponentProps, useCallback } from 'react';
+import type { JSX } from 'react';
 
 type ElementKeys = keyof JSX.IntrinsicElements;
 

@@ -15,7 +15,7 @@ export default function Home() {
   return (
     <div {...containerProps}>
       <div>
-        <Image {...imageProps} />
+        <Image {...imageProps} alt="logo" />
       </div>
       <div {...bibliographyProps}>
         <Typography {...typographyProps} />

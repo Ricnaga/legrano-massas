@@ -2,33 +2,33 @@
 
 ## ADR-001 — Next 16 + React 19 com Webpack
 
-- **Status:** aprovado (PR de upgrade pendente).
+- **Status:** implementado (PR C).
 - **Decisão:** atualizar para Next 16.x + React/ReactDOM 19.x e manter
   **Webpack** (`next dev --webpack`, `next build --webpack`).
 - **Motivo:** `@vanilla-extract/next-plugin` ainda tem suporte a Turbopack
   experimental; a doc oficial exige Next >= 16. O Webpack é o caminho estável.
 - **Consequências:**
-  - Fixar `next` em versão exata (o plugin importa módulos internos).
-  - Corrigir `dynamic({ ssr: false })` em Server Component (wrapper client).
-  - Declarar `images.qualities`.
-  - `next lint` deixa de existir.
+  - `next` fixado em `16.5.1` (o plugin importa módulos internos).
+  - `dynamic({ ssr: false })` movido para `ClientProviders.tsx`.
+  - `images.qualities` declarado.
+  - `next lint` deixa de existir → `eslint .`.
 
 ## ADR-002 — TypeScript 5.9.3
 
-- **Status:** aprovado.
+- **Status:** implementado (PR C).
 - **Decisão:** usar TS **5.9.3**, não 7.x.
 - **Motivo:** `eslint-config-next`/`typescript-eslint` exigem peer
   `>=4.8.4 <6.1.0`.
-- **Consequências:** `target` `ES2022`, remover `baseUrl`, manter `strict`.
+- **Consequências:** `target` `ES2022`, sem `baseUrl`, `jsx: react-jsx`.
 
 ## ADR-003 — Manter ESLint + Prettier
 
-- **Status:** aprovado.
+- **Status:** implementado (PR C).
 - **Decisão:** manter **ESLint 10 + `eslint-config-next` 16 + Prettier**, com
   flat config (`eslint.config.mjs`).
 - **Alternativas:** Biome 2.6 (menos regras Next/type-aware) e oxlint 1.97 +
   oxfmt 0.82 (formatter 0.x). Ver `06-lint-format.md`.
-- **Consequências:** usar `eslint .`; remover `.eslintrc.json`; CI com
+- **Consequências:** `eslint .`; `.eslintrc.json` removido; CI com
   `prettier --check`.
 
 ## ADR-004 — lefthook no lugar de husky + lint-staged
@@ -64,7 +64,7 @@
 | --- | ------------------------------------------------------------- | --------- |
 | A   | Enxugar `.opencode`, `AGENTS.md`, `memory/`, `opencode.jsonc` | concluído |
 | B   | lefthook substituindo husky + lint-staged                     | concluído |
-| C   | Next 16 + React 19 + TS 5.9 + ESLint 10 flat                  | pendente  |
+| C   | Next 16 + React 19 + TS 5.9 + ESLint 10 flat                  | concluído |
 | D   | Jest 30 + `next/jest`                                         | pendente  |
 
 ## Ordem de verificação

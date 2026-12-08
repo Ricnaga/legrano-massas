@@ -5,9 +5,9 @@ description: Use when working with Next.js, App Router, Server Components, Clien
 
 # Next.js Patterns — Legrano
 
-Projeto Next.js com **App Router** e vanilla-extract. A versão atual é 13.5.4;
-o alvo aprovado é **Next 16 + React 19**, mantendo **Webpack** (`--webpack`)
-porque o suporte a Turbopack no `@vanilla-extract/next-plugin` é experimental.
+Projeto Next.js com **App Router** e vanilla-extract. A versão atual é
+**16.5.1** com **React 19.3.1**, mantendo **Webpack** (`--webpack`) porque o
+suporte a Turbopack no `@vanilla-extract/next-plugin` é experimental.
 
 ## Estrutura real do projeto
 

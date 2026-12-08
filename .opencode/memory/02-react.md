@@ -1,16 +1,15 @@
 # React
 
-- **Versão atual:** 18.3.1 (`react`, `react-dom`).
-- **Alvo aprovado:** 19.3.1 (junto com Next 16).
-- Tipos: `@types/react` / `@types/react-dom` na mesma major.
+- **Versão atual:** 19.3.1 (`react`, `react-dom`).
+- Tipos: `@types/react` / `@types/react-dom` na mesma major (19.3.x).
 
 ## Server vs Client Components
 
 - Páginas e layouts: Server Component.
 - Interatividade (eventos, `useState`, `useEffect`, `localStorage`, `window`):
   Client Component com `'use client'` na folha.
-- Providers que dependem de browser API devem ser carregados via wrapper client
-  com `next/dynamic({ ssr: false })`.
+- Providers que dependem de browser API são carregados via wrapper client
+  (`app/contexts/compose/ClientProviders.tsx`) com `next/dynamic({ ssr: false })`.
 
 ## Estado
 
@@ -21,24 +20,24 @@
 - Providers atuais: `app/contexts/compose` e `app/contexts/menu`
   (`useMenuProvider`).
 
-## Migração para React 19
+## React 19
 
 - O namespace global `JSX` foi removido. Usar:
-  - `React.JSX.Element` em vez de `JSX.Element`
-  - `keyof React.JSX.IntrinsicElements` em vez de `keyof JSX.IntrinsicElements`
-- Ocorrências atuais:
+  - `import type { JSX } from 'react'` e `JSX.Element`
+  - `keyof React.JSX.IntrinsicElements` quando necessário
+- Ocorrências já ajustadas:
   - `app/contexts/compose/index.tsx`
   - `app/shared/hooks/useElement.ts`
 - `ReactDOM.render`/`hydrate` antigos não são usados (App Router cuida disso).
-- Revisar `ref` como prop e `forwardRef` (React 19 permite `ref` direto).
+- `ref` pode ser passado como prop; `forwardRef` não é obrigatório.
 
 ## Regras do projeto
 
 - Props sempre tipadas; sem `any` sem justificativa.
 - Não acessar `localStorage`/`window` no topo de módulo (quebra SSR/build).
-  Ex.: o `initialState` do `useMenuProvider` deve ler o storage dentro de
-  `useEffect`/lazy initializer no cliente.
-- `key` estável em listas; não usar índice quando a ordem muda.
+  Ex.: o `useMenuProvider` resolve o estado inicial via lazy initializer que
+  checa `typeof window === 'undefined'`.
+- `key` estável em listas; não usar índice nem `Math.random()`.
 - Evitar `useEffect` para dado derivado; preferir cálculo no render.
 
 ## Referências

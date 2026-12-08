@@ -13,9 +13,8 @@ export const useHome = () => {
     className: containerStyles,
   };
 
-  const imageProps: ComponentProps<typeof Image> = {
+  const imageProps: Omit<ComponentProps<typeof Image>, 'alt'> = {
     src: '/logo.png',
-    alt: 'logo',
     width: '800',
     height: '600',
     className: imgStyles,

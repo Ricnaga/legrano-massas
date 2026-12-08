@@ -22,12 +22,7 @@ Não implementar funcionalidades "porque pode ser útil no futuro". Implementar 
 ```tsx
 // Criar um sistema de permissões completo quando só precisa de admin/user
 type Permission =
-  | 'read'
-  | 'write'
-  | 'delete'
-  | 'admin'
-  | 'superadmin'
-  | 'owner';
+  'read' | 'write' | 'delete' | 'admin' | 'superadmin' | 'owner';
 // 6 níveis de permissão quando só existem 2 roles reais
 ```
 

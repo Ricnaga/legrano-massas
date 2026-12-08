@@ -1,5 +1,6 @@
 /* eslint react/display-name: off */
 import { ComponentProps, FC, PropsWithChildren } from 'react';
+import type { JSX } from 'react';
 import { MenuProvider } from '../menu';
 
 function createComposition(

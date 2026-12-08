@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom';
 import { CloseIcon } from '../../icons';
 import { UseDrawerProps, useDrawer } from './hooks/useDrawer';
 
-interface DrawerProps extends UseDrawerProps {}
+type DrawerProps = UseDrawerProps;
 
 export function Drawer(props: DrawerProps) {
   const {

@@ -3,28 +3,26 @@
 ## pnpm
 
 - **Gerenciador único:** pnpm (lockfile `pnpm-lock.yaml`, `lockfileVersion: 9.0`).
-- **Versão local:** 11.28.2.
+- **Versão local:** 11.28.2 (`packageManager: pnpm@11.28.2`).
 - **Node local:** v24.19.0.
-- **Node no CI (atual):** 20 ❌ → usar 22 LTS ou 24 após o upgrade.
+- **Node no CI:** 24.
 - `npm`/`yarn` são bloqueados via `engines` (mensagem pedindo pnpm).
 
 ## `package.json` (pontos de atenção)
 
-- `engines` só tem mensagens para `yarn`/`npm`; não declara `node`/`pnpm`.
-  Sugestão no upgrade:
-
 ```json
 "packageManager": "pnpm@11.28.2",
 "engines": {
-  "node": ">=22.12.0",
+  "node": ">=22.13.0",
   "pnpm": ">=11"
 }
 ```
 
-- `test:snap` já usa `pnpm test -u`.
-- `@testing-library/user-event` e `ts-jest` ainda estão em `dependencies` → mover
-  para `devDependencies` no upgrade.
-- `prepare` já usa `lefthook install`; `precommit` (lint-staged) foi removido.
+- `prepare` usa `lefthook install`; `precommit` (lint-staged) foi removido.
+- `test:snap` usa `pnpm test -u`.
+- `@vanilla-extract/css`/`recipes` estão em `dependencies` (usados em runtime).
+- `ts-jest` e `@testing-library/user-event` ainda estão em `dependencies` →
+  mover para `devDependencies` no PR D.
 
 ## `pnpm-workspace.yaml`
 
@@ -32,6 +30,7 @@ Desde o pnpm 11, configurações do pnpm saíram do `package.json` e do `.npmrc`
 
 ```yaml
 allowBuilds:
+  '@swc/core': true
   esbuild: true
   lefthook: true
 
@@ -40,7 +39,8 @@ minimumReleaseAgeExclude:
   # ...demais binários por plataforma
 ```
 
-- `allowBuilds` libera os `postinstall` de `esbuild` e `lefthook`.
+- `allowBuilds` libera os `postinstall` de `@swc/core`, `esbuild` e `lefthook`
+  (o `next/jest` usa SWC).
 - `minimumReleaseAgeExclude` libera a versão exata do lefthook mais recente.
 
 ## Ambiente

@@ -2,18 +2,9 @@
 
 ## Estado atual
 
-- **ESLint 8.57.0** + `eslint-config-next` 13.5.4 + `eslint-config-prettier`
-  9.1.0.
-- Config legada `.eslintrc.json`:
-
-```json
-{
-  "extends": ["next/core-web-vitals", "prettier"]
-}
-```
-
-- Script atual: `"lint": "next lint"`, `"lint:fix": "pnpm lint --fix"`.
-- **Prettier 3.3.3** com `.prettierrc.json`:
+- **ESLint 10.16.0** + `eslint-config-next` 16.5.1 + `eslint-config-prettier`
+  10.1.9.
+- **Prettier 3.10.2** com `.prettierrc.json`:
 
 ```json
 {
@@ -24,31 +15,51 @@
 }
 ```
 
-## Upgrade para Next 16 / ESLint 10
+- Scripts: `"lint": "eslint ."`, `"lint:fix": "eslint . --fix"`.
+  (`next lint` não existe mais no Next 16.)
 
-`next lint` foi **removido** no Next 16. Migrar para flat config:
+## Flat config (`eslint.config.mjs`)
 
 ```js
-// eslint.config.mjs
-import { FlatCompat } from '@eslint/eslintrc';
+import { defineConfig, globalIgnores } from 'eslint/config';
 import nextVitals from 'eslint-config-next/core-web-vitals';
+import nextTs from 'eslint-config-next/typescript';
 import prettier from 'eslint-config-prettier/flat';
 
-const compat = new FlatCompat({ baseDirectory: import.meta.dirname });
-
-export default [
+export default defineConfig([
   ...nextVitals,
+  ...nextTs,
   prettier,
-  { ignores: ['.next/**', 'coverage/**', '.coverage/**', 'dist/**'] },
-];
+  {
+    files: ['next.config.js', 'app/application/test/transform/index.js'],
+    rules: {
+      '@typescript-eslint/no-require-imports': 'off',
+    },
+  },
+  globalIgnores([
+    '.next/**',
+    'out/**',
+    'build/**',
+    'coverage/**',
+    '.coverage/**',
+    'next-env.d.ts',
+  ]),
+]);
 ```
 
-- Apagar `.eslintrc.json`.
-- Scripts: `"lint": "eslint ."`, `"lint:fix": "eslint . --fix"`.
-- Prettier 3.10.2 + `endOfLine: "lf"`.
-- `.prettierignore`: `pnpm-lock.yaml`, `.next`, `coverage`, `.coverage`, `dist`,
-  `*.png`.
-- CI: `pnpm lint` + `prettier --check .` (nunca `--fix`/`--write`).
+- `.eslintrc.json` foi removido.
+- O pacote `eslint-config-next` exporta `core-web-vitals` e `typescript` (flat);
+  `eslint-config-prettier/flat` desliga regras de estilo.
+- Arquivos CommonJS (`next.config.js`, transform de teste) liberam
+  `no-require-imports`.
+
+## `.prettierignore`
+
+`pnpm-lock.yaml`, `.next`, `coverage`, `.coverage`, `dist`, `*.png`.
+
+## CI
+
+- `pnpm lint` + `pnpm exec prettier --check .` — nunca `--fix`/`--write` no CI.
 
 ## Decisão: manter ESLint + Prettier
 
