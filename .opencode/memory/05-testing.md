@@ -1,9 +1,10 @@
 # Testing — Jest + React Testing Library
 
-- **Jest:** 29.7.0
-- **React Testing Library:** `@testing-library/react` 16.0.0
-- **jest-dom:** 6.4.8 · **user-event:** 14.5.2
-- **ts-jest:** 29.2.4 · **jest-environment-jsdom:** 29.7.0
+- **Jest:** 30.5.2
+- **React Testing Library:** `@testing-library/react` 16.3.3
+- **jest-dom:** 6.4.8 · **user-event:** 14.6.14
+- **ts-jest:** 29.4.15 · **jest-environment-jsdom:** 30.5.2
+- **@vanilla-extract/jest-transform:** 1.1.22
 - Sem Vitest, Playwright ou Cypress.
 
 ## Configuração (`jest.config.ts`)
@@ -16,13 +17,19 @@
   - `\\.(jpg|jpeg|png)$` → `app/application/test/transform/index.js`
   - `\\.css\\.ts$` → `@vanilla-extract/jest-transform`
 - `moduleNameMapper`: `pathsToModuleNameMapper` do `ts-jest` usando os `paths`
-  do `tsconfig.json`.
+  do `tsconfig.json` (lido com `readFileSync`, sem `import` de JSON — Jest 30
+  exige import attribute).
 - `roots: ['<rootDir>/app']`.
 - Coverage: `collectCoverage: true`, diretório `.coverage`, provider `v8`,
   reporters `lcov`, `json`, `text`, `text-summary`.
-- **Problema conhecido:** há `preset: 'ts-jest'` junto com `next/jest`
-  (preset duplicado). No upgrade para Jest 30, remover o preset e manter só
-  `next/jest`; `ts-jest@29.4+` suporta Jest 30.
+- **Sem `preset: 'ts-jest'`:** o `next/jest` já define o SWC. O `ts-jest` é
+  usado só para `pathsToModuleNameMapper`.
+- O config pós-processa o resultado do `next/jest`:
+  - remove o `moduleNameMapper` de CSS do Next (mapeava `*.css` para style mock
+    e deixava `styles` como `undefined`);
+  - coloca o transform `\.css\.ts$` **antes** do SWC.
+- Snapshots do Jest 30 usam o header
+  `https://jestjs.io/docs/snapshot-testing`.
 
 ## Comandos
 
@@ -48,14 +55,15 @@ pnpm test -u       # snapshots (revisar diff antes)
 - Evitar snapshot de componente inteiro; preferir asserções explícitas.
 - Ao mudar UI intencionalmente: `-u` + revisão do diff do snapshot.
 
-## Migração para Jest 30 (PR D)
+## Migração para Jest 30 (concluída)
 
-1. `jest@30`, `jest-environment-jsdom@30`, `@types/jest` correspondente.
-2. Remover `preset: 'ts-jest'`; manter `next/jest`.
-3. `ts-jest@29.4+` (suporta Jest 30 e TS `>=4.3 <7`).
-4. Mover `ts-jest` e `@testing-library/user-event` de `dependencies` para
-   `devDependencies`.
-5. `test:snap` já usa `pnpm test -u`.
+1. `jest@30`, `jest-environment-jsdom@30`, `@types/jest@30`.
+2. Removido `preset: 'ts-jest'`; mantido `next/jest`.
+3. `ts-jest@29.4.15` (suporta Jest 30).
+4. `ts-jest` e `@testing-library/user-event` movidos para `devDependencies`.
+5. `tsconfig.json` lido via `readFileSync` (Jest 30 rejeita JSON import sem
+   import attribute).
+6. Snapshot atualizado apenas no header (link da doc).
 
 ## Referências
 

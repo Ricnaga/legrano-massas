@@ -11,7 +11,7 @@ vanilla-extract. Conteúdo estático, sem backend/banco/auth.
 | UI              | React / React DOM                                 | 19.3.1                 |
 | Linguagem       | TypeScript (strict)                               | 5.9.3                  |
 | Estilos         | vanilla-extract (`css`, `recipes`, `next-plugin`) | 1.21.3 / 0.5.7 / 2.5.2 |
-| Testes          | Jest + React Testing Library                      | 29.7.0 / 16.3.3        |
+| Testes          | Jest + React Testing Library                      | 30.5.2 / 16.3.3        |
 | Lint            | ESLint + `eslint-config-next`                     | 10.16.0 / 16.5.1       |
 | Formatação      | Prettier                                          | 3.10.2                 |
 | Git hooks       | lefthook (substituiu husky + lint-staged)         | 2.3.2                  |

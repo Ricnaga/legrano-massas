@@ -65,7 +65,7 @@
 | A   | Enxugar `.opencode`, `AGENTS.md`, `memory/`, `opencode.jsonc` | concluído |
 | B   | lefthook substituindo husky + lint-staged                     | concluído |
 | C   | Next 16 + React 19 + TS 5.9 + ESLint 10 flat                  | concluído |
-| D   | Jest 30 + `next/jest`                                         | pendente  |
+| D   | Jest 30 + `next/jest`                                         | concluído |
 
 ## Ordem de verificação
 

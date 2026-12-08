@@ -21,8 +21,8 @@
 - `prepare` usa `lefthook install`; `precommit` (lint-staged) foi removido.
 - `test:snap` usa `pnpm test -u`.
 - `@vanilla-extract/css`/`recipes` estão em `dependencies` (usados em runtime).
-- `ts-jest` e `@testing-library/user-event` ainda estão em `dependencies` →
-  mover para `devDependencies` no PR D.
+- `ts-jest` e `@testing-library/user-event` foram movidos para
+  `devDependencies` no PR D.
 
 ## `pnpm-workspace.yaml`
 
@@ -30,6 +30,7 @@ Desde o pnpm 11, configurações do pnpm saíram do `package.json` e do `.npmrc`
 
 ```yaml
 allowBuilds:
+  '@parcel/watcher': true
   '@swc/core': true
   esbuild: true
   lefthook: true
@@ -39,8 +40,8 @@ minimumReleaseAgeExclude:
   # ...demais binários por plataforma
 ```
 
-- `allowBuilds` libera os `postinstall` de `@swc/core`, `esbuild` e `lefthook`
-  (o `next/jest` usa SWC).
+- `allowBuilds` libera os `postinstall` de `@parcel/watcher`, `@swc/core`,
+  `esbuild` e `lefthook` (o `next/jest` usa SWC).
 - `minimumReleaseAgeExclude` libera a versão exata do lefthook mais recente.
 
 ## Ambiente

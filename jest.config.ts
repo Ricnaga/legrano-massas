@@ -1,8 +1,12 @@
 import type { Config } from 'jest';
 import nextJest from 'next/jest.js';
+import { readFileSync } from 'node:fs';
 
 import { pathsToModuleNameMapper } from 'ts-jest';
-import { compilerOptions } from './tsconfig.json';
+
+const { compilerOptions } = JSON.parse(
+  readFileSync(new URL('./tsconfig.json', import.meta.url), 'utf8'),
+) as { compilerOptions: { paths: Record<string, string[]> } };
 
 const createJestConfig = nextJest({
   dir: './',
@@ -56,7 +60,6 @@ const config: Config = {
   moduleNameMapper: pathsToModuleNameMapper(compilerOptions.paths, {
     prefix: '<rootDir>/',
   }),
-  preset: 'ts-jest',
   roots: ['<rootDir>/app'],
   setupFilesAfterEnv: ['<rootDir>/app/application/test/jest.setup.ts'],
   testEnvironment: 'jsdom',
